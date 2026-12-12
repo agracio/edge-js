@@ -70,18 +70,18 @@ runs:
       with:
         dotnet-version: '11.0.x' # SDK Version to use; x will use the latest version of the 11.0 channel
 
-    - if: runner.os == 'macOS' && inputs.node == 16 && runner.arch == 'arm64'
+    - if: runner.os == 'macOS' && inputs.node == 16 # && runner.arch == 'arm64'
       shell: bash
       name: Add missing packages for macOS NodeJs 16 
       run: |
         brew install python-setuptools --overwrite # required macos-15
         pip install --upgrade --force-reinstall setuptools # required macos-13
 
-    - if: runner.os == 'macOS' && inputs.node == 16 && runner.arch == 'x64'
-      shell: bash
-      name: Add missing packages for macOS NodeJs 16 
-      run: |
-        pip install --upgrade --force-reinstall setuptools
+    # - if: runner.os == 'macOS' && inputs.node == 16 && runner.arch == 'x64'
+    #   shell: bash
+    #   name: Add missing packages for macOS NodeJs 16 
+    #   run: |
+    #     pip install --upgrade --force-reinstall setuptools
 
     - name: Setup Mono
       if: runner.os == 'macOS' && runner.arch == 'arm64'
