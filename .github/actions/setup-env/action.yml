@@ -68,9 +68,9 @@ runs:
     - name: Setup dotnet
       uses: actions/setup-dotnet@v5
       with:
-        dotnet-version: '10.0.x' # SDK Version to use; x will use the latest version of the 10.0 channel
+        dotnet-version: '11.0.x' # SDK Version to use; x will use the latest version of the 11.0 channel
 
-    - if: runner.os == 'macOS' && inputs.node == 16
+    - if: runner.os == 'macOS' && inputs.node == 16 && runner.arch == 'arm64'
       shell: bash
       name: Add missing packages for macOS NodeJs 16 
       run: |
@@ -78,7 +78,7 @@ runs:
         pip install --upgrade --force-reinstall setuptools # required macos-13
 
     - name: Setup Mono
-      if: runner.os == 'macOS'
+      if: runner.os == 'macOS' && runner.arch == 'arm64'
       shell: bash
       run: |
         # echo $(date +%T);

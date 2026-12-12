@@ -130,11 +130,21 @@ jobs:
           ignore_case: true
 
       - name: Setup env
-        if: inputs.os != 'windows-11-arm' || inputs.version >= 20
+        # if: inputs.os != 'windows-11-arm' || inputs.version >= 20
         uses: ./.github/actions/setup-env
         with:
           node: ${{ env.node_version }}
           os: ${{ inputs.os }}
+
+      - name: Run .NET 4.5 tests
+        if: runner.os == 'Windows'
+        shell: bash
+        run: node tools/test.js CI
+
+      - name: Run Mono tests
+        if: runner.os == 'macOS' && runner.arch == 'arm64'
+        shell: bash
+        run: node tools/test.js CI
 
       - name: "Run .net core tests"
         if: inputs.os != 'windows-11-arm' || inputs.version >= 20
@@ -142,11 +152,6 @@ jobs:
         run: node tools/test.js CI
         env:
           EDGE_USE_CORECLR: 1
-
-      - name: Run .NET 4.5/Mono tests
-        if: inputs.os != 'windows-11-arm' || inputs.version >= 20
-        shell: bash
-        run: node tools/test.js CI
 
       - name: Test report
         if: inputs.os != 'windows-11-arm' || inputs.version >= 20
