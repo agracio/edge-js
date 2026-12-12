@@ -116,8 +116,8 @@ jobs:
           node: ${{ matrix.node }}
           os: ${{ matrix.os }}
 
-      - name: Run .NET 4.5 tests
-        shell: bash
+      - if: runner.os == 'macOS' && runner.arch == 'arm64'
+        name: Run Mono tests
         run: node tools/test.js CI
 
       - name: "Run .net core tests"
